@@ -346,7 +346,7 @@ body.pks #v-kill{display:block!important;border:0}
 footer.ft{color:#000}
 }
 </style>
-<footer class="ft">Calculadora MPD · v1.2 · designed by Victor Garcia</footer>
+<footer class="ft">Calculadora MPD · v1.2.1 · designed by Victor Garcia</footer>
 </main>
 <div id="toast" role="status"></div>
 
@@ -673,7 +673,7 @@ renderChips();renderFList();renderPozo();renderGeo();renderConv();renderKS();ren
 }
 </script>
 <script>
-if('serviceWorker' in navigator&&location.protocol==='https:'){let f=true;try{f=window.self!==window.top}catch(_){}if(!f)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator&&location.protocol==='https:'){let f=true;try{f=window.self!==window.top}catch(_){}if(!f){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>{g.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')g.update().catch(()=>{})})}).catch(()=>{}))}}
 </script>
 </body>
 </html>
