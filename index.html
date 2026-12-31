@@ -346,7 +346,7 @@ body.pks #v-kill{display:block!important;border:0}
 footer.ft{color:#000}
 }
 </style>
-<footer class="ft">Calculadora MPD · v1.2.1 · designed by Victor Garcia</footer>
+<footer class="ft">Calculadora MPD · v1.2.2 · designed by Victor Garcia</footer>
 </main>
 <div id="toast" role="status"></div>
 
@@ -435,7 +435,7 @@ let ex='',done=false,sto=false;
 const txt=s=>s.replace(/sqrt\(/g,'√(').replace(/\^2(?![\d.])/g,'²').replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−');
 const pretty=s=>txt(s).replace(/[A-Za-z_]\w*/g,'<span class=vr>$&</span>');
 function upd(){const e=$('#expr'),r=$('#res');e.innerHTML=ex?pretty(ex)+(done?' =':''):'';e.scrollLeft=e.scrollWidth;
- let v=0;if(ex){try{v=evaluate(ex)}catch(_){v=NaN}}
+ let v=0;if(done)v=S.ans;else if(ex){try{v=evaluate(ex)}catch(_){v=NaN}}
  r.textContent=ex&&!isFinite(v)?'…':fmt(v);r.className='res mono'+(done?' done':'');
  $('#ans').textContent='Ans = '+fmt(S.ans);$('#stoi').hidden=!sto;$('#v-calc').classList.toggle('stoing',sto)}
 function ins(a){if(done){done=false;if(/^[-+*/^]/.test(a)){ex='Ans'+a;return upd()}ex=''}
